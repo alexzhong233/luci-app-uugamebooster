@@ -74,3 +74,10 @@ resolved by guessing.
 加速设备继续用 PassWall 的解析，可能把游戏解析到 UU 不路由的地址）。要开就
 `uci set uuplugin.@uuplugin[0].passwall_mode='cooperative'`，或走页面
 **共存方式 → PassWall → 分流**。
+
+## 6. 公共 CDN 网段剔除（`TRIM_PFX` / `trim_uu_routes`）
+
+UU 的路由表会夹带 Fastly（`151.101.0.0/16`、`199.232.0.0/16`）与 Cloudflare
+（`162.159.x`）网段，导致 Twitch / Discord 流量在代理共存模式下走错出口。
+`uu-lib.sh` 的 `filter_prefixes()` 会过滤这些前缀，并在末尾保留 `trim_uu_routes()`
+供 `uu-sync` 在 `cooperative` 模式下每轮清出 UU 路由表。

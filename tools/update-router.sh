@@ -89,6 +89,7 @@ FILES="
 /usr/libexec/uuplugin/uu-sync.d/homeproxy.sh|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-sync.d/homeproxy.sh|644
 /usr/libexec/uuplugin/uu-sync.d/ua3f.sh|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-sync.d/ua3f.sh|644
 /usr/libexec/uuplugin/uu-passwall-sync|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-passwall-sync|755
+/usr/libexec/uuplugin/uu-route-check|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-route-check|755
 /usr/lib/lua/luci/controller/uuplugin.lua|luci-app-uugamebooster/luasrc/controller/uuplugin.lua|644
 /usr/lib/lua/luci/model/cbi/uuplugin.lua|luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua|644
 /usr/lib/lua/luci/view/uuplugin/uuplugin_status.htm|luci-app-uugamebooster/luasrc/view/uuplugin/uuplugin_status.htm|644
@@ -220,4 +221,4 @@ ps w 2>/dev/null | grep -E "uu-sync|uu-passwall-sync" | grep -v grep | sed 's/^/
 echo "--- 最近日志 ---"
 logread -e uuplugin 2>/dev/null | tail -8 | sed 's/^/    /' || true
 
-log "完成。浏览器 Ctrl+F5，服务 → UU 加速器 → 共存"
+log "完成。浏览器 Ctrl+F5，VPN → UU 加速器 → 共存"

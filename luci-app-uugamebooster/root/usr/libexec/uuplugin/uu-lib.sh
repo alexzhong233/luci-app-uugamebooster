@@ -178,6 +178,12 @@ pair_batches() {
 # The distinct prefixes in device_pairs output, for the status page's count.
 pair_prefixes() { printf '%s\n' "$1" | sed -n 's/.* \. //p' | sort -u; }
 
+# UU ships a few public CDN ranges inside its game route tables (Fastly's
+# 151.101.0.0/16 and 199.232.0.0/16, Cloudflare's 162.159.x). Left exempted or
+# routed into UU's tunnel, Twitch/Discord break behind proxies. Exclude them in
+# filter_prefixes() and strip them from UU's own tables in trim_uu_routes().
+TRIM_PFX='151\.101\.|199\.232\.|162\.159\.'
+
 filter_prefixes() {
 	local p mask
 	while read -r p; do
@@ -185,6 +191,7 @@ filter_prefixes() {
 			default|0.0.0.0/0|"") continue ;;
 			*:*) continue ;;                 # IPv6 handled separately
 			*[!0-9./]*) continue ;;          # not a bare v4 prefix
+			151.101.*|199.232.*|162.159.*) continue ;;
 		esac
 		case "$p" in
 			*/*) mask="${p##*/}" ;;
@@ -240,4 +247,23 @@ uu_marked_fwmark() {
 			for (i = 1; i <= NF; i++)
 				if ($i == "fwmark") { split($(i + 1), a, "/"); print a[1]; exit }
 		}'
+}
+
+# Delete the public CDN ranges above from UU's per-device route tables.
+# Called once per pass in cooperative mode by uu-sync, since UU re-adds them.
+trim_uu_routes() {
+	local dev p tbl lines n=0
+	for dev in $(find_tuns); do
+		lines=$(ip route show table all dev "$dev" 2>/dev/null |
+			awk -v P="^($TRIM_PFX)" \
+			    '$1 ~ P {t="main"; for (i = 1; i <= NF; i++) if ($i == "table") t = $(i + 1); print $1, t}')
+		[ -n "$lines" ] || continue
+		printf '%s\n' "$lines" | while read -r p tbl; do
+			case "$p" in */*) ;; *) p="$p/32" ;; esac
+			ip route del "$p" table "$tbl" 2>/dev/null
+		done
+		n=$((n + $(printf '%s\n' "$lines" | grep -c .)))
+	done
+	[ "$n" -gt 0 ] && log "Trimmed $n CDN route(s) out of UU's tables."
+	return 0
 }
