@@ -2,7 +2,7 @@
 
 # luci-app-uugamebooster
 
-> OpenWrt LuCI - NetEase UU Game Booster, with PC and phone boosting and coexistence with OpenClash, nikki, UA3F and HomeProxy
+> OpenWrt LuCI - NetEase UU Game Booster, with PC and phone boosting and coexistence with OpenClash, nikki, Chord, UA3F and HomeProxy
 
 [![GitHub Release](https://img.shields.io/github/v/release/xiaodoudou/luci-app-uugamebooster?style=flat-square&color=e94560)](https://github.com/xiaodoudou/luci-app-uugamebooster/releases/latest)
 [![Build](https://img.shields.io/github/actions/workflow/status/xiaodoudou/luci-app-uugamebooster/build.yml?branch=master&style=flat-square&label=build)](https://github.com/xiaodoudou/luci-app-uugamebooster/actions/workflows/build.yml)
@@ -24,7 +24,7 @@ What this fork adds:
 
 - **Native x86_64**, plus big-endian MIPS. Upstream supports neither.
 - **PC and phone boosting**, not just consoles. Runs natively on ARM routers, emulated on x86_64.
-- **Coexistence with OpenClash, nikki, UA3F and HomeProxy**, from one engine: a proxy is a descriptor file, not another copy of the same daemon. See [Coexistence](docs/coexistence.md).
+- **Coexistence with OpenClash, nikki, Chord, UA3F and HomeProxy**, from one engine: a proxy is a descriptor file, not another copy of the same daemon. See [Coexistence](docs/coexistence.md).
 - **Coexistence with SSR+ on nftables**. UU-routed IPv4 traffic skips SSR+'s redirects and UDP drops in the default split mode. See [SSR+](docs/ssrplus.md).
 - **Coexistence with PassWall**, off by default. Game traffic already routes into UU's tunnel on its own; what collides is DNS, and switching this on keeps a boosted device resolving through PassWall, at the cost of game names that may resolve outside UU's routes. See [docs/passwall.md](docs/passwall.md).
 - **As fast as UU's own PC client**, measured: 25 ms vs 25-27 ms on CS2 through Hong Kong.
@@ -131,6 +131,7 @@ Each of these got its own page, because each one turned out to need it:
 | [Running alongside OpenClash](docs/openclash.md) | What actually leaves the proxy for a boosted device, measured rather than guessed |
 | [Running alongside SSR+](docs/ssrplus.md) | IPv4 TCP and UDP coexistence with the nftables backend |
 | [Running alongside nikki](docs/nikki.md) | mihomo's chains, the two settings that silently break coexistence, and why fake-ip can't work with UU |
+| [Running alongside Chord](docs/chord.md) | Concord's `inet chord` chains across redirect, TPROXY, hybrid and DNS hijack modes |
 | [Running alongside UA3F](docs/ua3f.md) | Keeping game connections out of UA3F's User-Agent rewriting — and the hook priority that decides whether UA3F does anything at all |
 | [Running alongside HomeProxy](docs/homeproxy.md) | Why only TCP breaks under sing-box, and how the redirect is routed around without dropping the device off the proxy |
 | [Firewall](docs/firewall.md) | The `tun16+` zone, and why it survives a restart |

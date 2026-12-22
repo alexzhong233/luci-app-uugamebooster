@@ -128,94 +128,98 @@ msgid "Drives mihomo behind an nftables table of its own. DNS is exempted too, b
 msgstr ""
 
 #: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:150
+msgid "Drives Concord behind an nftables table of its own (inet chord), covering redirect, TPROXY and DNS hijack chains. DNS is exempted too, because UU sends a boosted device's lookups through its tunnel. Use <code>redir-host</code> for split mode, or switch to bypass mode under fake-ip."
+msgstr ""
+
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:155
 msgid "Only its TUN mode with auto-redirect is handled. In its other modes the traffic is hooked inside fw4, out of reach - add the device under HomeProxy's own Access Control instead."
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:154
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:159
 msgid "Rewrites the User-Agent of LAN traffic by diverting TCP to itself. Only TCP is exempted, because that is all UA3F touches."
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:157
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:162
 msgid "Intercepts LAN traffic in its own nftables chains. In split mode, UU's live routes determine which IPv4 traffic bypasses SSR+."
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:157
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:165
 msgid "Game traffic reaches UU's tunnel on its own; only DNS collides. Keeping a boosted device on PassWall's resolver can hand the game addresses UU does not route, so this is off unless PassWall's DNS matters more."
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:170
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:178
 msgid "Leave it alone (recommended)"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:171
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:179
 msgid "Keep boosted devices on PassWall's DNS"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:174
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:182
 msgid "Split the traffic (recommended)"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:179
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:187
 msgid "Take whole devices off the proxy"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:181
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:189
 msgid "Leave it alone"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:192
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:200
 msgid "OpenClash: move boosted devices off its bypass list"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:193
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:201
 msgid "OpenClash keeps a list of devices that skip the proxy completely (lan_ac_black_ips), and a device on it returns before any finer exemption can apply. Turn this on to take such a device off that list while it is boosted and put it back afterwards. Off by default, because it edits and saves OpenClash's config."
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:205
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:213
 msgid "Re-check interval"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:206
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:214
 msgid "Seconds between re-reads of UU's route list. UU adds and removes game routes while it runs, and every proxy above follows this interval."
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:212
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:220
 msgid "Widest route to divert"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:213
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:221
 msgid "The minimum prefix length for proxies using destination sets. SSR+ uses a live route lookup instead."
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:223
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:230
 msgid "Devices UU is allowed to see"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:224
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:231
 msgid "Every device on the network"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:225
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:232
 msgid "Everything except the devices below"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:226
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:233
 msgid "Only the devices below"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:228
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:235
 msgid "The UU app lists whatever the plugin finds on your network, which by default is everything. This narrows what it can find at all, so a device left out never appears in the app, is never offered for boosting, and is never reported to NetEase.<br />Nothing else on the router is affected: the real DHCP leases and ARP table are untouched, and no traffic is blocked."
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:236
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:243
 msgid "By IP address"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:241
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:248
 msgid "By MAC address"
 msgstr ""
 
-#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:242
+#: luci-app-uugamebooster/luasrc/model/cbi/uuplugin.lua:249
 msgid "Steadier than an IP for anything using DHCP. Resolved to whichever address the device currently holds."
 msgstr ""
 

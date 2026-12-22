@@ -45,7 +45,7 @@ function backends()
 	-- ls sorts alphabetically, which puts HomeProxy above the two proxies most
 	-- people actually run. Order the known ones the way the docs do, and leave
 	-- anything new at the end in the order it was found.
-	local rank = { openclash = 1, nikki = 2, homeproxy = 3, ua3f = 4 }
+	local rank = { openclash = 1, nikki = 2, chord = 3, homeproxy = 4, ua3f = 5 }
 	for i, b in ipairs(list) do
 		b._rank = rank[b.id] or (100 + i)
 	end

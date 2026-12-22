@@ -147,6 +147,11 @@ local NOTE = {
 		"Drives mihomo behind an nftables table of its own. DNS is exempted too, " ..
 		"because UU sends a boosted device's lookups through its tunnel. Give it " ..
 		"a <code>redir-host</code> DNS profile: fake-ip breaks the boost."),
+	chord = translate(
+		"Drives Concord behind an nftables table of its own (inet chord), " ..
+		"covering redirect, TPROXY and DNS hijack chains. DNS is exempted too, " ..
+		"because UU sends a boosted device's lookups through its tunnel. Use " ..
+		"<code>redir-host</code> for split mode, or switch to bypass mode under fake-ip."),
 	homeproxy = translate(
 		"Only its TUN mode with auto-redirect is handled. In its other modes the " ..
 		"traffic is hooked inside fw4, out of reach - add the device under " ..

@@ -81,3 +81,11 @@ UU 的路由表会夹带 Fastly（`151.101.0.0/16`、`199.232.0.0/16`）与 Clou
 （`162.159.x`）网段，导致 Twitch / Discord 流量在代理共存模式下走错出口。
 `uu-lib.sh` 的 `filter_prefixes()` 会过滤这些前缀，并在末尾保留 `trim_uu_routes()`
 供 `uu-sync` 在 `cooperative` 模式下每轮清出 UU 路由表。
+
+## 7. OpenWrt Chord 共存（`uu-sync.d/chord.sh`）
+
+新增 [OpenWrt Chord](https://github.com/alexzhong233/openwrt-chord) 共存描述符
+`uu-sync.d/chord.sh`，自动适配 `inet chord` 下的 `prerouting`、`tproxy_prerouting`
+与 `dns_nat` 三条入站链（覆盖纯 redirect、纯 TPROXY、混合 redirect+TPROXY 及 DNS 劫持），
+同步接入 `uu-detect`、默认 UCI `chord_mode='cooperative'`、LuCI 表单排序与中文翻译、
+`tools/mkipk.py`、`tools/update-router.sh` 及 [docs/chord.md](chord.md)。

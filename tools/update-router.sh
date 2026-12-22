@@ -86,6 +86,7 @@ FILES="
 /usr/libexec/uuplugin/uu-sync|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-sync|755
 /usr/libexec/uuplugin/uu-sync.d/openclash.sh|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-sync.d/openclash.sh|644
 /usr/libexec/uuplugin/uu-sync.d/nikki.sh|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-sync.d/nikki.sh|644
+/usr/libexec/uuplugin/uu-sync.d/chord.sh|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-sync.d/chord.sh|644
 /usr/libexec/uuplugin/uu-sync.d/homeproxy.sh|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-sync.d/homeproxy.sh|644
 /usr/libexec/uuplugin/uu-sync.d/ua3f.sh|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-sync.d/ua3f.sh|644
 /usr/libexec/uuplugin/uu-passwall-sync|luci-app-uugamebooster/root/usr/libexec/uuplugin/uu-passwall-sync|755
@@ -186,6 +187,11 @@ if ! uci -q get uuplugin.@uuplugin[0].nikki_mode >/dev/null 2>&1; then
 	uci set uuplugin.@uuplugin[0].nikki_mode='cooperative'
 	uci commit uuplugin
 	echo "    补上 nikki_mode=cooperative"
+fi
+if ! uci -q get uuplugin.@uuplugin[0].chord_mode >/dev/null 2>&1; then
+	uci set uuplugin.@uuplugin[0].chord_mode='cooperative'
+	uci commit uuplugin
+	echo "    补上 chord_mode=cooperative"
 fi
 
 # ---------------------------------------------------------------- 校验
