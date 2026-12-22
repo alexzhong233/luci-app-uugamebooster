@@ -149,9 +149,9 @@ local NOTE = {
 		"a <code>redir-host</code> DNS profile: fake-ip breaks the boost."),
 	chord = translate(
 		"Drives Concord behind an nftables table of its own (inet chord), " ..
-		"covering redirect, TPROXY and DNS hijack chains. DNS is exempted too, " ..
-		"because UU sends a boosted device's lookups through its tunnel. Use " ..
-		"<code>redir-host</code> for split mode, or switch to bypass mode under fake-ip."),
+		"covering redirect, TPROXY and DNS hijack chains. DNS is exempted for " ..
+		"boosted devices so split mode works alongside both redir-host and fake-ip " ..
+		"(flush stale client DNS cache if a game resolved before boosting)."),
 	homeproxy = translate(
 		"Only its TUN mode with auto-redirect is handled. In its other modes the " ..
 		"traffic is hooked inside fw4, out of reach - add the device under " ..

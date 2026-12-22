@@ -25,7 +25,7 @@ Whenever Chord restarts or reloads (`firewall.uc` recreates `table inet chord` a
 
 ## Recommended Chord settings
 
-1. **DNS mode (`redir-host` vs `fake-ip`)**: In split (`cooperative`) mode, `redir-host` is recommended so non-UU and UU lookups resolve to real IPs cleanly. If Chord is running in `fake-ip` mode and a boosted game fails to route into UU, switch Chord coexistence to **Take whole devices off (`bypass`)** (or add the console/PC to Chord's Device Access Control bypass list).
+1. **DNS mode (`fake-ip` and `redir-host`)**: Because `uu-sync.d/chord.sh` exempts port-53 DNS for boosted devices and Concord has `sniffer` enabled by default, **Split the traffic (`cooperative`)** works under both `redir-host` and `fake-ip`: boosted devices resolve real IPs (game destinations route into UU; non-game traffic still hits Concord and routes via SNI sniffing), while unboosted devices keep using Fake-IP normally. If a game already cached a `198.18.x.x` Fake-IP before you turned on boosting, flush the client DNS cache (e.g. `ipconfig /flushdns`) or restart the game.
 2. **Router local proxy (`bypass_cgroup`)**: If `chord.proxy.router_proxy` is enabled, consider adding `services/uuplugin` to Chord's **Proxy -> Router & Bypass -> Bypass Local Service cgroups** so UU's own control/tunnel traffic from the router never passes through Concord.
 3. **Keep `china_ip_bypass` enabled** (Chord's default is `1`) so domestic destinations bypass the proxy directly.
 
