@@ -37,6 +37,7 @@
 #include <dlfcn.h>
 #include <fcntl.h>
 #include <stdarg.h>
+#include <errno.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <sys/types.h>
@@ -115,6 +116,15 @@ static int readonly_mode(const char *mode)
 	return mode && mode[0] == 'r' && !strchr(mode, '+');
 }
 
+static int needs_mode_arg(int flags)
+{
+#ifdef O_TMPFILE
+	return (flags & O_CREAT) || (flags & O_TMPFILE) == O_TMPFILE;
+#else
+	return (flags & O_CREAT) != 0;
+#endif
+}
+
 int open(const char *path, int flags, ...)
 {
 	static int (*real)(const char *, int, ...);
@@ -122,7 +132,11 @@ int open(const char *path, int flags, ...)
 
 	if (!real)
 		real = dlsym(RTLD_NEXT, "open");
-	if (flags & O_CREAT) {
+	if (!real) {
+		errno = ENOSYS;
+		return -1;
+	}
+	if (needs_mode_arg(flags)) {
 		va_list ap;
 		va_start(ap, flags);
 		mode = va_arg(ap, int);
@@ -140,7 +154,11 @@ int open64(const char *path, int flags, ...)
 		real = dlsym(RTLD_NEXT, "open64");
 	if (!real)
 		real = dlsym(RTLD_NEXT, "open");
-	if (flags & O_CREAT) {
+	if (!real) {
+		errno = ENOSYS;
+		return -1;
+	}
+	if (needs_mode_arg(flags)) {
 		va_list ap;
 		va_start(ap, flags);
 		mode = va_arg(ap, int);
@@ -157,7 +175,11 @@ int openat(int dirfd, const char *path, int flags, ...)
 
 	if (!real)
 		real = dlsym(RTLD_NEXT, "openat");
-	if (flags & O_CREAT) {
+	if (!real) {
+		errno = ENOSYS;
+		return -1;
+	}
+	if (needs_mode_arg(flags)) {
 		va_list ap;
 		va_start(ap, flags);
 		mode = va_arg(ap, int);
@@ -172,6 +194,10 @@ FILE *fopen(const char *path, const char *mode)
 
 	if (!real)
 		real = dlsym(RTLD_NEXT, "fopen");
+	if (!real) {
+		errno = ENOSYS;
+		return NULL;
+	}
 	return real(readonly_mode(mode) ? remap(path) : path, mode);
 }
 
@@ -183,6 +209,10 @@ FILE *fopen64(const char *path, const char *mode)
 		real = dlsym(RTLD_NEXT, "fopen64");
 	if (!real)
 		real = dlsym(RTLD_NEXT, "fopen");
+	if (!real) {
+		errno = ENOSYS;
+		return NULL;
+	}
 	return real(readonly_mode(mode) ? remap(path) : path, mode);
 }
 
@@ -194,8 +224,14 @@ FILE *fopen64(const char *path, const char *mode)
 static const char *rewrite_cmd(const char *cmd, char *buf, size_t n)
 {
 	size_t pre = sizeof(V6_CMD) - 1;
+	const char *tail;
 
 	if (!cmd || strncmp(cmd, V6_CMD, pre) != 0 || !usable(V_V6))
+		return cmd;
+	tail = cmd + pre;
+	while (*tail == ' ' || *tail == '\t')
+		tail++;
+	if (*tail != '\0' && *tail != '>')
 		return cmd;
 	if ((size_t)snprintf(buf, n, "cat %s%s", V_V6, cmd + pre) >= n)
 		return cmd;
@@ -209,6 +245,10 @@ FILE *popen(const char *cmd, const char *mode)
 
 	if (!real)
 		real = dlsym(RTLD_NEXT, "popen");
+	if (!real) {
+		errno = ENOSYS;
+		return NULL;
+	}
 	return real(rewrite_cmd(cmd, buf, sizeof buf), mode);
 }
 
@@ -219,5 +259,9 @@ int system(const char *cmd)
 
 	if (!real)
 		real = dlsym(RTLD_NEXT, "system");
+	if (!real) {
+		errno = ENOSYS;
+		return -1;
+	}
 	return real(rewrite_cmd(cmd, buf, sizeof buf));
 }
